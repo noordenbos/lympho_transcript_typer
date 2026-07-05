@@ -1,0 +1,34 @@
+# Example: log2 GEP matrix plus raw NanoString sidecar for EcoTyper / archetype scoring.
+#
+# Quick start:
+#   transcriptome-classifier export-h5ad --adata /path/to/cohort.h5ad \
+#       --out-dir data/classifier_inputs --write-config config/my_run.toml
+#   transcriptome-classifier --config config/my_run.toml validate-inputs
+#   transcriptome-classifier --config config/my_run.toml run-all
+
+[inputs]
+profile = "nanostring_log2"
+normalized = "data/classifier_inputs/validation_gep.csv"
+raw = "data/classifier_inputs/validation_gep_raw.csv"
+metadata = "data/classifier_inputs/validation_meta.csv"
+id_map = "data/classifier_inputs/validation_id_map.csv"
+
+[paths]
+work_dir = "work/example_nanostring_log2"
+results_dir = "results/example_nanostring_log2"
+ecotyper_dir = "external/ecotyper"
+
+[lymphomap]
+# Optional; defaults to RNAseq_TPM_log2p1 when profile = nanostring_log2
+data_type = "RNAseq_TPM_log2p1"
+
+[ecotyper]
+discovery = "Lymphoma"
+annotation_columns = ["origin", "disease_type", "coo_hans"]
+threads = 10
+
+[trained_classifier]
+# Uncomment to score the bundled locked elastic-net archetype model.
+# model = "models/cluster_assignment_elasticnet_model.joblib"
+# lo_unlikely_max_prob = 0.1
+# lo_unlikely_sample_fraction = 0.95

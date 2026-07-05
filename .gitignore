@@ -1,0 +1,31 @@
+.DS_Store
+*.py[cod]
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Generated or user-provided cohort data and classifier outputs.
+data/
+work/
+results/
+analysis_hovon_reproduction/
+
+# External tools should be installed/cloned by users, not vendored.
+external/
+
+# Local run configs can contain cohort-specific paths and should stay private.
+config/*.toml
+!config/default.toml
+!config/example*.toml
+
+# Local exploratory/legacy cohort helpers.
+scripts/plot_hovon_clustermap.py
+scripts/prepare_hovon_inputs.py
+scripts/prepare_validation_inputs.py
+scripts/run_trained_classifier.py

@@ -1,0 +1,31 @@
+[project]
+name = "lympho-transcript-typer"
+version = "0.3.0"
+description = "Reproducible patient-level LymphoMAP and EcoTyper classification from NanoString GEP."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.0",
+    "joblib>=1.3",
+    "scikit-learn>=1.3",
+]
+
+[project.optional-dependencies]
+h5ad = ["anndata>=0.10"]
+
+[project.scripts]
+lympho-transcript-typer = "transcriptome_classifier.cli:main"
+transcriptome-classifier = "transcriptome_classifier.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/transcriptome_classifier"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"models/cluster_assignment_elasticnet_model.joblib" = "models/cluster_assignment_elasticnet_model.joblib"

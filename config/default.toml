@@ -1,0 +1,19 @@
+# Default config — see config/example_nanostring_log2.toml for documentation.
+# Copy or symlink example_nanostring_log2.toml and set paths to your cohort.
+
+[inputs]
+profile = "nanostring_log2"
+normalized = "data/classifier_inputs/validation_gep.csv"
+raw = "data/classifier_inputs/validation_gep_raw.csv"
+metadata = "data/classifier_inputs/validation_meta.csv"
+id_map = "data/classifier_inputs/validation_id_map.csv"
+
+[paths]
+work_dir = "work"
+results_dir = "results"
+ecotyper_dir = "external/ecotyper"
+
+[ecotyper]
+discovery = "Lymphoma"
+annotation_columns = ["origin", "disease_type", "coo_hans"]
+threads = 10
